@@ -1,0 +1,60 @@
+@startuml UniLifeUseCaseDiagramAdmin
+skinparam linetype ortho
+skinparam roundcorner 0
+skinparam shadowing false
+
+title UniLife Use Case Diagram - Admin
+
+top to bottom direction
+
+actor Admin as admin
+
+rectangle "Event Management" as EM {
+    admin --> (Manage All Events)
+    admin --> (View Event Details)
+    admin --> (Delete Event)
+    admin --> (Edit Event)
+    admin --> (View Event Attendees)
+}
+
+rectangle "User Management" as UM {
+    admin --> (Login)
+    admin --> (View Profile)
+    admin --> (Update Profile)
+    admin --> (Logout)
+    admin --> (Manage All Users)
+    admin --> (View User Details)
+    admin --> (Deactivate User)
+    admin --> (Activate User)
+}
+
+rectangle "Announcement Management" as AM {
+    admin --> (Manage Announcements)
+    admin --> (View All Announcements)
+    admin --> (Delete Announcement)
+    admin --> (Edit Announcement)
+}
+
+rectangle "Club Management" as CM {
+    admin --> (Manage All Clubs)
+    admin --> (View Club Details)
+    admin --> (Delete Club)
+    admin --> (Edit Club)
+    admin --> (View Club Members)
+}
+
+rectangle "System Administration" as SA {
+    admin --> (View System Logs)
+    admin --> (Manage System Settings)
+    admin --> (View Analytics)
+    admin --> (Export Data)
+}
+
+' Hidden links to create 2-column grid layout
+EM -[hidden]-> UM
+AM -[hidden]-> CM
+EM -[hidden]-> AM
+UM -[hidden]-> CM
+AM -[hidden]-> SA
+
+@enduml

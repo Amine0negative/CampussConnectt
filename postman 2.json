@@ -1,0 +1,1394 @@
+{
+	"info": {
+		"_postman_id": "unilife-api-complete",
+		"name": "Campus Connect - Complete API Collection",
+		"description": "Complete API collection for Campus Connect microservices through API Gateway. Includes all endpoints: Authentication, Users, Clubs, Events, Memberships, Event Registrations, Comments, Likes, Announcements, Notifications, and Map services.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Authentication",
+			"item": [
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"student@university.edu\",\n    \"password\": \"password123\",\n    \"nom\": \"Doe\",\n    \"prenom\": \"John\",\n    \"telephone\": \"+1234567890\",\n    \"university\": \"Harvard University\",\n    \"locationSharing\": false,\n    \"profilePicture\": null\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "register"]
+						},
+						"description": "Register a new student user. Returns JWT token and user object."
+					},
+					"response": []
+				},
+				{
+					"name": "Login (Student)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"student@university.edu\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "login"]
+						},
+						"description": "Login as a student. Returns JWT token and user object. Store token for authenticated requests."
+					},
+					"response": []
+				},
+				{
+					"name": "Login (Legacy - /api/users/login)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"student@university.edu\",\n    \"password\": \"password123\",\n    \"role\": \"STUDENT\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "login"]
+						},
+						"description": "Legacy login endpoint for backward compatibility."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current User",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "JWT token from login"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/me",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "me"]
+						},
+						"description": "Get current authenticated user from JWT token."
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/logout",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "logout"]
+						},
+						"description": "Logout (client-side token removal). In stateless JWT, logout is handled client-side."
+					},
+					"response": []
+				}
+			],
+			"description": "Authentication endpoints for user registration and login"
+		},
+		{
+			"name": "2. Users",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/users",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users"]
+						},
+						"description": "Get all users. Passwords are excluded from response."
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/users/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "1"]
+						},
+						"description": "Get a specific user by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by Email",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/users/email/student@university.edu",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "email", "student@university.edu"]
+						},
+						"description": "Get a user by email address"
+					},
+					"response": []
+				},
+				{
+					"name": "Create User (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"student@university.edu\",\n    \"password\": \"password123\",\n    \"nom\": \"Doe\",\n    \"prenom\": \"John\",\n    \"telephone\": \"+1234567890\",\n    \"university\": \"Harvard University\",\n    \"locationSharing\": false,\n    \"profilePicture\": null,\n    \"role\": \"STUDENT\",\n    \"actif\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users"]
+						},
+						"description": "Create a new user (admin only). Password will be hashed automatically."
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Doe Updated\",\n    \"prenom\": \"John\",\n    \"telephone\": \"+1234567890\",\n    \"university\": \"MIT\",\n    \"locationSharing\": true,\n    \"profilePicture\": \"https://example.com/profile.jpg\",\n    \"latitude\": 40.7128,\n    \"longitude\": -74.0060\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "1"]
+						},
+						"description": "Update user information. Include password field only if changing password."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/users/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "1"]
+						},
+						"description": "Delete a user by ID (admin only)"
+					},
+					"response": []
+				}
+			],
+			"description": "User management endpoints"
+		},
+		{
+			"name": "3. Clubs",
+			"item": [
+				{
+					"name": "Get All Clubs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/clubs",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clubs"]
+						},
+						"description": "Get all clubs. Optional query params: page, size"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Clubs (Paginated)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/clubs?page=0&size=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clubs"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get clubs with pagination"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Club by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/clubs/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clubs", "1"]
+						},
+						"description": "Get a specific club by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Clubs by Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/clubs/search/findByCategorie?categorie=Sports",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clubs", "search", "findByCategorie"],
+							"query": [
+								{
+									"key": "categorie",
+									"value": "Sports"
+								}
+							]
+						},
+						"description": "Search clubs by category"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Clubs by Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/clubs/search/findByNomContainingIgnoreCase?nom=Chess",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clubs", "search", "findByNomContainingIgnoreCase"],
+							"query": [
+								{
+									"key": "nom",
+									"value": "Chess"
+								}
+							]
+						},
+						"description": "Search clubs by name (case-insensitive)"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Club",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Chess Club\",\n    \"description\": \"A club for chess enthusiasts\",\n    \"responsable\": \"John Doe\",\n    \"email\": \"chess@university.edu\",\n    \"telephone\": \"+1234567890\",\n    \"nombreMembres\": 0,\n    \"categorie\": \"Sports\",\n    \"creatorId\": 1,\n    \"imageUrl\": \"https://example.com/club.jpg\",\n    \"latitude\": 40.7128,\n    \"longitude\": -74.0060\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/clubs",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clubs"]
+						},
+						"description": "Create a new club. creatorId should be the logged-in user's ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Club",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Chess Club Updated\",\n    \"description\": \"Updated description\",\n    \"responsable\": \"Jane Doe\",\n    \"email\": \"chess@university.edu\",\n    \"telephone\": \"+1234567890\",\n    \"nombreMembres\": 25,\n    \"categorie\": \"Sports\",\n    \"imageUrl\": \"https://example.com/club-updated.jpg\",\n    \"latitude\": 40.7128,\n    \"longitude\": -74.0060\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/clubs/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clubs", "1"]
+						},
+						"description": "Update an existing club"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Club",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/clubs/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clubs", "1"]
+						},
+						"description": "Delete a club by ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Club management endpoints"
+		},
+		{
+			"name": "4. Memberships",
+			"item": [
+				{
+					"name": "Join Club",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": 1,\n    \"clubId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/memberships",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "memberships"]
+						},
+						"description": "Join a club. Automatically increments club member count."
+					},
+					"response": []
+				},
+				{
+					"name": "Leave Club (by Membership ID)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/memberships/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "memberships", "1"]
+						},
+						"description": "Leave a club by membership ID. Automatically decrements club member count."
+					},
+					"response": []
+				},
+				{
+					"name": "Leave Club (by User and Club)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/memberships/user/1/club/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "memberships", "user", "1", "club", "1"]
+						},
+						"description": "Leave a club by user ID and club ID. Automatically decrements club member count."
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Memberships",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/memberships/user/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "memberships", "user", "1"]
+						},
+						"description": "Get all clubs that a user is a member of"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Club Members",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/memberships/club/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "memberships", "club", "1"]
+						},
+						"description": "Get all members of a specific club"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Member Count",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/memberships/count/club/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "memberships", "count", "club", "1"]
+						},
+						"description": "Get the number of active members in a club"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Member Role",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"role\": \"ADMIN\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/memberships/1/role",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "memberships", "1", "role"]
+						},
+						"description": "Update a member's role in a club (MEMBER, ADMIN, PRESIDENT)"
+					},
+					"response": []
+				}
+			],
+			"description": "Club membership management endpoints"
+		},
+		{
+			"name": "5. Events",
+			"item": [
+				{
+					"name": "Get All Events",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/events",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "events"]
+						},
+						"description": "Get all events"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Active Events",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/events/active",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "events", "active"]
+						},
+						"description": "Get all active events"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Event by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/events/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "events", "1"]
+						},
+						"description": "Get a specific event by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Events by Club ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/events/club/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "events", "club", "1"]
+						},
+						"description": "Get all events for a specific club"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titre\": \"Chess Tournament\",\n    \"description\": \"Annual chess tournament for all students\",\n    \"dateDebut\": \"2024-12-15T10:00:00\",\n    \"dateFin\": \"2024-12-15T18:00:00\",\n    \"lieu\": \"Main Hall\",\n    \"clubId\": 1,\n    \"organisateur\": \"John Doe\",\n    \"nombreParticipants\": 0,\n    \"capaciteMax\": 50,\n    \"actif\": true,\n    \"creatorId\": 1,\n    \"imageUrl\": \"https://example.com/event.jpg\",\n    \"latitude\": 40.7128,\n    \"longitude\": -74.0060\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/events",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "events"]
+						},
+						"description": "Create a new event. creatorId should be the logged-in user's ID. clubId must exist."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Event",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titre\": \"Chess Tournament Updated\",\n    \"description\": \"Updated description\",\n    \"dateDebut\": \"2024-12-15T10:00:00\",\n    \"dateFin\": \"2024-12-15T18:00:00\",\n    \"lieu\": \"Main Hall\",\n    \"clubId\": 1,\n    \"organisateur\": \"Jane Doe\",\n    \"nombreParticipants\": 10,\n    \"capaciteMax\": 100,\n    \"actif\": true,\n    \"imageUrl\": \"https://example.com/event-updated.jpg\",\n    \"latitude\": 40.7128,\n    \"longitude\": -74.0060\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/events/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "events", "1"]
+						},
+						"description": "Update an existing event"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Event",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/events/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "events", "1"]
+						},
+						"description": "Delete an event by ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Event management endpoints"
+		},
+		{
+			"name": "6. Event Registrations",
+			"item": [
+				{
+					"name": "Register for Event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": 1,\n    \"eventId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/event-registrations",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "event-registrations"]
+						},
+						"description": "Register a user for an event. Automatically increments event participant count. Checks capacity."
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Registration (by Registration ID)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/event-registrations/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "event-registrations", "1"]
+						},
+						"description": "Cancel event registration by registration ID. Automatically decrements event participant count."
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Registration (by User and Event)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/event-registrations/user/1/event/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "event-registrations", "user", "1", "event", "1"]
+						},
+						"description": "Cancel event registration by user ID and event ID. Automatically decrements event participant count."
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Registrations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/event-registrations/user/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "event-registrations", "user", "1"]
+						},
+						"description": "Get all events that a user is registered for"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Event Attendees",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/event-registrations/event/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "event-registrations", "event", "1"]
+						},
+						"description": "Get all users registered/attended for a specific event"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Attendee Count",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/event-registrations/count/event/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "event-registrations", "count", "event", "1"]
+						},
+						"description": "Get the number of registered/attended participants for an event"
+					},
+					"response": []
+				},
+				{
+					"name": "Mark as Attended",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/event-registrations/1/attend",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "event-registrations", "1", "attend"]
+						},
+						"description": "Mark a registration as attended (status: ATTENDED, present: true)"
+					},
+					"response": []
+				}
+			],
+			"description": "Event registration management endpoints"
+		},
+		{
+			"name": "7. Announcements",
+			"item": [
+				{
+					"name": "Get All Announcements",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/annonces",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "annonces"]
+						},
+						"description": "Get all announcements"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Announcement by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/annonces/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "annonces", "1"]
+						},
+						"description": "Get a specific announcement by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Announcements by Club ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/annonces/search/findByClub_Id?clubId=1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "annonces", "search", "findByClub_Id"],
+							"query": [
+								{
+									"key": "clubId",
+									"value": "1"
+								}
+							]
+						},
+						"description": "Get all announcements for a specific club"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Active Announcements",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/annonces/search/findByActiveTrue",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "annonces", "search", "findByActiveTrue"]
+						},
+						"description": "Get all active announcements"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Announcement",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titre\": \"New Event Coming Up\",\n    \"contenu\": \"We are organizing a chess tournament next week. All members are welcome!\",\n    \"auteur\": \"John Doe\",\n    \"active\": true,\n    \"clubId\": 1,\n    \"creatorId\": 1,\n    \"imageUrl\": \"https://example.com/announcement.jpg\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/annonces",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "annonces"]
+						},
+						"description": "Create a new announcement. creatorId should be the logged-in user's ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Announcement",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titre\": \"Updated Event Title\",\n    \"contenu\": \"Updated content\",\n    \"auteur\": \"John Doe\",\n    \"active\": true,\n    \"clubId\": 1,\n    \"imageUrl\": \"https://example.com/announcement-updated.jpg\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/annonces/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "annonces", "1"]
+						},
+						"description": "Update an existing announcement"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Announcement",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/annonces/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "annonces", "1"]
+						},
+						"description": "Delete an announcement by ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Announcement management endpoints"
+		},
+		{
+			"name": "8. Comments",
+			"item": [
+				{
+					"name": "Create Comment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": 1,\n    \"entityType\": \"ANNOUNCEMENT\",\n    \"entityId\": 1,\n    \"contenu\": \"Great announcement! Looking forward to this event.\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/comments",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "comments"]
+						},
+						"description": "Create a comment on an announcement or event. entityType: ANNOUNCEMENT or EVENT"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Comments for Entity",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/comments/entity/ANNOUNCEMENT/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "comments", "entity", "ANNOUNCEMENT", "1"]
+						},
+						"description": "Get all active comments for an announcement or event. entityType: ANNOUNCEMENT or EVENT"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Comment",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"contenu\": \"Updated comment content\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/comments/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "comments", "1"]
+						},
+						"description": "Update a comment (only by comment owner)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Comment",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/comments/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "comments", "1"]
+						},
+						"description": "Delete a comment (soft delete - sets actif=false). Only by comment owner or admin."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Comment Count",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/comments/count/ANNOUNCEMENT/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "comments", "count", "ANNOUNCEMENT", "1"]
+						},
+						"description": "Get the number of active comments for an entity. entityType: ANNOUNCEMENT or EVENT"
+					},
+					"response": []
+				}
+			],
+			"description": "Comment management endpoints for announcements and events"
+		},
+		{
+			"name": "9. Likes",
+			"item": [
+				{
+					"name": "Like Entity",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": 1,\n    \"entityType\": \"ANNOUNCEMENT\",\n    \"entityId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/likes",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "likes"]
+						},
+						"description": "Like an announcement, event, club, or comment. entityType: ANNOUNCEMENT, EVENT, CLUB, or COMMENT"
+					},
+					"response": []
+				},
+				{
+					"name": "Unlike Entity",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/likes?userId=1&entityType=ANNOUNCEMENT&entityId=1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "likes"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "1"
+								},
+								{
+									"key": "entityType",
+									"value": "ANNOUNCEMENT"
+								},
+								{
+									"key": "entityId",
+									"value": "1"
+								}
+							]
+						},
+						"description": "Unlike an entity. entityType: ANNOUNCEMENT, EVENT, CLUB, or COMMENT"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Likes for Entity",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/likes/entity/ANNOUNCEMENT/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "likes", "entity", "ANNOUNCEMENT", "1"]
+						},
+						"description": "Get all likes for an announcement, event, club, or comment"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Like Count",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/likes/count/ANNOUNCEMENT/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "likes", "count", "ANNOUNCEMENT", "1"]
+						},
+						"description": "Get the number of likes for an entity"
+					},
+					"response": []
+				},
+				{
+					"name": "Check If Liked",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/likes/user/1/check?entityType=ANNOUNCEMENT&entityId=1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "likes", "user", "1", "check"],
+							"query": [
+								{
+									"key": "entityType",
+									"value": "ANNOUNCEMENT"
+								},
+								{
+									"key": "entityId",
+									"value": "1"
+								}
+							]
+						},
+						"description": "Check if a user has liked an entity. Returns { \"liked\": true/false }"
+					},
+					"response": []
+				}
+			],
+			"description": "Like/Unlike functionality for announcements, events, clubs, and comments"
+		},
+		{
+			"name": "10. Notifications",
+			"item": [
+				{
+					"name": "Get User Notifications",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/notifications/user/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "notifications", "user", "1"]
+						},
+						"description": "Get all notifications for a specific user"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Unread Notifications",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/notifications/user/1/unread",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "notifications", "user", "1", "unread"]
+						},
+						"description": "Get all unread notifications for a specific user"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Notification",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/notifications?userId=1&titre=New Event&message=You have been invited to a chess tournament&type=EVENT",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "notifications"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "1"
+								},
+								{
+									"key": "titre",
+									"value": "New Event"
+								},
+								{
+									"key": "message",
+									"value": "You have been invited to a chess tournament"
+								},
+								{
+									"key": "type",
+									"value": "EVENT",
+									"description": "Optional: EVENT, ANNOUNCEMENT, CLUB, GENERAL (default)"
+								}
+							]
+						},
+						"description": "Create a new notification. userId must exist."
+					},
+					"response": []
+				},
+				{
+					"name": "Mark Notification as Read",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/notifications/1/read",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "notifications", "1", "read"]
+						},
+						"description": "Mark a notification as read"
+					},
+					"response": []
+				}
+			],
+			"description": "Notification management endpoints"
+		},
+		{
+			"name": "11. Map & Location",
+			"item": [
+				{
+					"name": "Get User Locations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/map/users?locationSharing=true&university=Harvard University",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "map", "users"],
+							"query": [
+								{
+									"key": "locationSharing",
+									"value": "true",
+									"description": "Filter by location sharing enabled"
+								},
+								{
+									"key": "university",
+									"value": "Harvard University",
+									"description": "Optional: Filter by university"
+								}
+							]
+						},
+						"description": "Get locations of users who have enabled location sharing. Optional university filter."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Event Locations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/map/events",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "map", "events"]
+						},
+						"description": "Get locations of all events with coordinates"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Club Locations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/map/clubs",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "map", "clubs"]
+						},
+						"description": "Get locations of all clubs with coordinates"
+					},
+					"response": []
+				},
+				{
+					"name": "Update User Location",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"latitude\": 40.7128,\n    \"longitude\": -74.0060\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/map/users/1/location",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "map", "users", "1", "location"]
+						},
+						"description": "Update a user's location coordinates"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Location Sharing Preference",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"locationSharing\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/map/users/1/location-sharing",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "map", "users", "1", "location-sharing"]
+						},
+						"description": "Enable or disable location sharing for a user"
+					},
+					"response": []
+				}
+			],
+			"description": "Map and location sharing endpoints"
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string",
+			"description": "JWT token from login. Set this after logging in."
+		}
+	]
+}
+

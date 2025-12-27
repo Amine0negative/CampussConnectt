@@ -1,0 +1,103 @@
+.page-transition {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Fade transition */
+.page-transition-fade.entering {
+  animation: fadeIn 0.4s ease-in-out forwards;
+}
+
+.page-transition-fade.exiting {
+  animation: fadeOut 0.2s ease-in-out forwards;
+}
+
+/* Slide transition */
+.page-transition-slide.entering {
+  animation: slideInRight 0.5s ease-out forwards;
+}
+
+.page-transition-slide.exiting {
+  animation: slideOutLeft 0.2s ease-in-out forwards;
+}
+
+/* Slide up transition */
+.page-transition-slide-up.entering {
+  animation: slideUp 0.4s ease-out forwards;
+}
+
+.page-transition-slide-up.exiting {
+  animation: fadeOut 0.2s ease-in-out forwards;
+}
+
+/* Scale transition */
+.page-transition-scale.entering {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+.page-transition-scale.exiting {
+  animation: fadeOut 0.2s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+

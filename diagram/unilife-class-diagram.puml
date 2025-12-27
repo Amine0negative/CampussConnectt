@@ -1,0 +1,143 @@
+@startuml UniLifeClassDiagram
+!define RECTANGLE class
+
+skinparam linetype ortho
+skinparam roundcorner 0
+skinparam shadowing false
+
+title UniLife Backend Class Diagram
+
+package "user-service" {
+    class User {
+        - Long id
+        - String email
+        - String nom
+        - String prenom
+        - String telephone
+        - String role
+        - LocalDateTime dateInscription
+        - Boolean actif
+        - String password
+        - String university
+        - Boolean locationSharing
+        - String profilePicture
+        - Double latitude
+        - Double longitude
+    }
+    
+    class Notification {
+        - Long id
+        - String titre
+        - String message
+        - LocalDateTime dateEnvoi
+        - Boolean lu
+        - String type
+    }
+    
+    User ||--o{ Notification : "has"
+}
+
+package "club-service" {
+    class Club {
+        - Long id
+        - String nom
+        - String description
+        - String responsable
+        - String email
+        - String telephone
+        - Integer nombreMembres
+        - String categorie
+        - Long creatorId
+        - String imageUrl
+        - Double latitude
+        - Double longitude
+    }
+    
+    class Annonce {
+        - Long id
+        - String titre
+        - String contenu
+        - LocalDateTime datePublication
+        - String auteur
+        - Boolean active
+        - Long creatorId
+        - String imageUrl
+    }
+    
+    class Membership {
+        - Long id
+        - Long userId
+        - LocalDateTime dateAdhesion
+        - String statut
+        - String role
+    }
+    
+    class ClubRequest {
+        - Long id
+        - Long userId
+        - String status
+        - LocalDateTime dateRequested
+        - LocalDateTime dateResponded
+    }
+    
+    class Comment {
+        - Long id
+        - Long userId
+        - String contenu
+        - LocalDateTime dateCreation
+        - Boolean actif
+        - String entityType
+        - Long entityId
+    }
+    
+    class Like {
+        - Long id
+        - Long userId
+        - String entityType
+        - Long entityId
+        - LocalDateTime dateLiked
+    }
+    
+    Club ||--o{ Annonce : "has"
+    Club ||--o{ Membership : "has"
+    Club ||--o{ ClubRequest : "has"
+}
+
+package "event-service" {
+    class Event {
+        - Long id
+        - String titre
+        - String description
+        - LocalDateTime dateDebut
+        - LocalDateTime dateFin
+        - String lieu
+        - Long clubId
+        - String organisateur
+        - Integer nombreParticipants
+        - Integer capaciteMax
+        - Boolean actif
+        - Long creatorId
+        - String imageUrl
+        - Double latitude
+        - Double longitude
+    }
+    
+    class EventRegistration {
+        - Long id
+        - Long userId
+        - LocalDateTime dateInscription
+        - String statut
+        - Boolean present
+    }
+    
+    Event ||--o{ EventRegistration : "has"
+}
+
+' Relationships
+User ||--o{ Membership : "belongs to"
+User ||--o{ ClubRequest : "requests"
+User ||--o{ EventRegistration : "registers for"
+User ||--o{ Comment : "creates"
+User ||--o{ Like : "creates"
+
+@enduml

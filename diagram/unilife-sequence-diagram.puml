@@ -1,0 +1,34 @@
+@startuml UniLifeSequenceDiagram
+skinparam linetype ortho
+skinparam roundcorner 0
+skinparam shadowing false
+
+title UniLife Sequence Diagram - Create Club with Database Interaction
+
+actor User
+participant "Frontend" as Frontend
+participant "API Gateway" as Gateway
+participant "Club Service" as ClubService
+participant "Club Controller" as Controller
+participant "Club Service\n(Business Logic)" as Service
+participant "Club Repository" as Repository
+database "PostgreSQL\nDatabase" as DB
+
+User -> Frontend: Fill club form and submit
+Frontend -> Gateway: POST /api/clubs\n(JSON: club data)
+Gateway -> ClubService: Route to club-service
+ClubService -> Controller: @PostMapping createClub()
+Controller -> Service: createClub(clubDTO)
+Service -> Service: Validate club data
+Service -> Repository: save(club)
+Repository -> DB: INSERT INTO clubs\n(nom, description, ...)
+DB --> Repository: Return saved Club entity
+Repository --> Service: Club object
+Service -> Service: Set creatorId, imageUrl
+Service --> Controller: ClubDTO
+Controller --> Gateway: 201 Created\n(ClubDTO JSON)
+Gateway --> Frontend: Response
+Frontend --> User: Show success message
+
+@enduml
+

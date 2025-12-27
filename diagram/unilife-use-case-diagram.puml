@@ -1,0 +1,82 @@
+@startuml UniLifeUseCaseDiagram
+skinparam linetype ortho
+skinparam roundcorner 0
+skinparam shadowing false
+
+title UniLife Use Case Diagram
+
+top to bottom direction
+
+actor Student as student
+actor Admin as admin
+
+rectangle "User Management" {
+    student --> (Register Account)
+    student --> (Login)
+    student --> (View Profile)
+    student --> (Update Profile)
+    student --> (Logout)
+    admin --> (Login)
+    admin --> (View Profile)
+    admin --> (Update Profile)
+}
+
+rectangle "Club Management" {
+    student --> (Browse Clubs)
+    student --> (View Club Details)
+    student --> (Create Club)
+    student --> (Join Club Request)
+    student --> (Leave Club)
+    student --> (View My Clubs)
+    admin --> (Manage All Clubs)
+    admin --> (Delete Club)
+}
+
+rectangle "Event Management" {
+    student --> (Browse Events)
+    student --> (View Event Details)
+    student --> (Create Event)
+    student --> (Register for Event)
+    student --> (Cancel Registration)
+    student --> (View My Events)
+    admin --> (Manage All Events)
+}
+
+rectangle "Announcement Management" {
+    student --> (View Announcements)
+    student --> (Create Announcement)
+    student --> (View Club Announcements)
+    admin --> (Manage Announcements)
+}
+
+rectangle "Social Features" {
+    student --> (Like Content)
+    student --> (Comment on Content)
+    student --> (View Comments)
+    student --> (View Likes)
+}
+
+rectangle "Notification System" {
+    student --> (View Notifications)
+    student --> (Mark Notification as Read)
+    student --> (Delete Notification)
+    student --> (Accept Club Invite)
+    student --> (Reject Club Invite)
+}
+
+rectangle "Map Features" {
+    student --> (View User Locations)
+    student --> (View Club Locations)
+    student --> (View Event Locations)
+    student --> (Update Location Sharing)
+}
+
+rectangle "Club Request System" {
+    student --> (Request to Join Club)
+    student --> (Accept Join Request)
+    student --> (Reject Join Request)
+    student --> (View Pending Requests)
+}
+
+@enduml
+

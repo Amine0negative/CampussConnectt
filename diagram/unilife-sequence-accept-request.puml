@@ -1,0 +1,61 @@
+@startuml UniLifeSequenceAcceptRequest
+skinparam linetype ortho
+skinparam roundcorner 0
+skinparam shadowing false
+
+title UniLife Sequence Diagram - Accept Club Join Request
+
+actor ClubCreator
+participant "Frontend" as Frontend
+participant "API Gateway" as Gateway
+participant "Club Service" as ClubService
+participant "Club Request\nController" as RequestController
+participant "Club Request\nService" as RequestService
+participant "Club Request\nRepository" as RequestRepo
+participant "Membership\nService" as MembershipService
+participant "Membership\nRepository" as MembershipRepo
+participant "Club Repository" as ClubRepo
+participant "Notification\nService" as NotifService
+database "PostgreSQL\nDatabase" as DB
+
+ClubCreator -> Frontend: Click "Accept" on notification
+Frontend -> Gateway: PUT /api/club-requests/{id}/accept
+Gateway -> ClubService: Route request
+ClubService -> RequestController: acceptRequest(requestId)
+RequestController -> RequestService: acceptRequest(requestId)
+RequestService -> RequestRepo: findById(requestId)
+RequestRepo -> DB: SELECT * FROM club_requests\nWHERE id = requestId
+DB --> RequestRepo: Return ClubRequest
+RequestRepo --> RequestService: ClubRequest object
+
+RequestService -> RequestService: Set status = 'ACCEPTED'
+RequestService -> RequestService: Set dateResponded = now()
+RequestService -> RequestRepo: save(ClubRequest)
+RequestRepo -> DB: UPDATE club_requests\nSET status='ACCEPTED', date_responded=now()
+DB --> RequestRepo: Updated ClubRequest
+
+RequestService -> MembershipService: joinClub(userId, clubId)
+MembershipService -> MembershipRepo: save(new Membership)
+MembershipRepo -> DB: INSERT INTO memberships\n(user_id, club_id, statut='ACTIVE')
+DB --> MembershipRepo: Return Membership
+
+MembershipService -> ClubRepo: findById(clubId)
+ClubRepo -> DB: SELECT * FROM clubs\nWHERE id = clubId
+DB --> ClubRepo: Return Club
+ClubRepo --> MembershipService: Club object
+MembershipService -> MembershipService: Increment nombreMembres
+MembershipService -> ClubRepo: save(club)
+ClubRepo -> DB: UPDATE clubs\nSET nombre_membres = nombre_membres + 1
+DB --> ClubRepo: Updated Club
+
+RequestService -> NotifService: deleteNotification(notificationId)
+NotifService -> DB: DELETE FROM notifications\nWHERE id = notificationId
+DB --> NotifService: Success
+
+RequestService --> RequestController: ClubRequestDTO
+RequestController --> Gateway: 200 OK
+Gateway --> Frontend: Response
+Frontend --> ClubCreator: Show success message
+
+@enduml
+

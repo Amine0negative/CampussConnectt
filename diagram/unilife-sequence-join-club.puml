@@ -1,0 +1,48 @@
+@startuml UniLifeSequenceJoinClub
+skinparam linetype ortho
+skinparam roundcorner 0
+skinparam shadowing false
+
+title UniLife Sequence Diagram - Join Club Request Flow
+
+actor User
+participant "Frontend" as Frontend
+participant "API Gateway" as Gateway
+participant "Club Service" as ClubService
+participant "Club Request\nController" as RequestController
+participant "Club Request\nService" as RequestService
+participant "Club Request\nRepository" as RequestRepo
+participant "User Service" as UserService
+participant "Notification\nController" as NotifController
+participant "Notification\nService" as NotifService
+participant "Notification\nRepository" as NotifRepo
+database "PostgreSQL\nDatabase" as DB
+
+User -> Frontend: Click "Join Club"
+Frontend -> Gateway: POST /api/club-requests\n{userId, clubId}
+Gateway -> ClubService: Route request
+ClubService -> RequestController: createRequest()
+RequestController -> RequestService: createRequest(userId, clubId)
+RequestService -> RequestRepo: save(ClubRequest)
+RequestRepo -> DB: INSERT INTO club_requests\n(user_id, club_id, status='PENDING')
+DB --> RequestRepo: Return ClubRequest
+RequestRepo --> RequestService: ClubRequest object
+RequestService --> RequestController: ClubRequestDTO
+RequestController --> Gateway: 201 Created
+Gateway --> Frontend: Response
+
+Frontend -> Gateway: POST /api/notifications\n{userId: creatorId, type: 'CLUB_INVITE'}
+Gateway -> UserService: Route notification
+UserService -> NotifController: createNotification()
+NotifController -> NotifService: createNotification(...)
+NotifService -> NotifRepo: save(Notification)
+NotifRepo -> DB: INSERT INTO notifications\n(user_id, titre, message, type)
+DB --> NotifRepo: Return Notification
+NotifRepo --> NotifService: Notification
+NotifService --> NotifController: Notification
+NotifController --> Gateway: 200 OK
+Gateway --> Frontend: Response
+Frontend --> User: Show "Pending" status
+
+@enduml
+

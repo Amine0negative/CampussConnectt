@@ -1,0 +1,93 @@
+.like-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+}
+
+.like-button:hover {
+  background-color: var(--color-cream);
+  color: var(--color-crimson);
+}
+
+.like-button.liked {
+  color: var(--color-crimson);
+}
+
+.like-button.animating .like-icon {
+  animation: likePulse 0.3s ease-out;
+}
+
+.like-icon {
+  transition: all var(--transition-base);
+}
+
+.like-icon.filled {
+  color: var(--color-crimson);
+}
+
+.like-icon.outline {
+  color: var(--text-secondary);
+}
+
+.like-count {
+  font-weight: var(--font-weight-medium);
+  min-width: 1.5rem;
+  text-align: left;
+}
+
+/* Vertical layout (for feed) */
+.like-button-vertical {
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 0.5rem;
+}
+
+.like-button-vertical .like-count {
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+/* Size variants */
+.like-button.size-small {
+  padding: 0.25rem;
+  font-size: var(--font-size-xs);
+}
+
+.like-button.size-small .like-icon {
+  font-size: 0.875rem;
+}
+
+.like-button.size-medium .like-icon {
+  font-size: 1.125rem;
+}
+
+.like-button.size-large {
+  padding: 0.75rem;
+  font-size: var(--font-size-base);
+}
+
+.like-button.size-large .like-icon {
+  font-size: 1.5rem;
+}
+
+@keyframes likePulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+

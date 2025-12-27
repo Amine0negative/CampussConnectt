@@ -1,0 +1,86 @@
+@startuml UniLifeUseCaseDiagramStudent
+skinparam linetype ortho
+skinparam roundcorner 0
+skinparam shadowing false
+
+title UniLife Use Case Diagram - Student
+
+top to bottom direction
+
+actor Student as student
+
+rectangle "Event Management" as EM {
+    student --> (Browse Events)
+    student --> (View Event Details)
+    student --> (Create Event)
+    student --> (Register for Event)
+    student --> (Cancel Registration)
+    student --> (View My Events)
+}
+
+rectangle "Announcement Management" as AM {
+    student --> (View Announcements)
+    student --> (Create Announcement)
+    student --> (View Club Announcements)
+}
+
+rectangle "Social Features" as SF {
+    student --> (Like Content)
+    student --> (Comment on Content)
+    student --> (View Comments)
+    student --> (View Likes)
+}
+
+rectangle "User Management" as UM {
+    student --> (Register Account)
+    student --> (Login)
+    student --> (View Profile)
+    student --> (Update Profile)
+    student --> (Logout)
+}
+
+rectangle "Club Request System" as CRS {
+    student --> (Request to Join Club)
+    student --> (Accept Join Request)
+    student --> (Reject Join Request)
+    student --> (View Pending Requests)
+}
+
+rectangle "Club Management" as CM {
+    student --> (Browse Clubs)
+    student --> (View Club Details)
+    student --> (Create Club)
+    student --> (Join Club Request)
+    student --> (Leave Club)
+    student --> (View My Clubs)
+}
+
+rectangle "Map Features" as MF {
+    student --> (View User Locations)
+    student --> (View Club Locations)
+    student --> (View Event Locations)
+    student --> (Update Location Sharing)
+}
+
+rectangle "Notification System" as NS {
+    student --> (View Notifications)
+    student --> (Mark Notification as Read)
+    student --> (Delete Notification)
+    student --> (Accept Club Invite)
+    student --> (Reject Club Invite)
+}
+
+' Hidden links to create 2-column grid layout
+EM -[hidden]-> AM
+SF -[hidden]-> UM
+CRS -[hidden]-> CM
+MF -[hidden]-> NS
+
+EM -[hidden]-> SF
+AM -[hidden]-> UM
+SF -[hidden]-> CRS
+UM -[hidden]-> CM
+CRS -[hidden]-> MF
+CM -[hidden]-> NS
+
+@enduml
